@@ -1,0 +1,37 @@
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@300;400;500;600;700&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-pixel bg-[#FFD1DC] text-[#5D4037];
+    image-rendering: (pixelated);
+  }
+}
+
+.font-pixel {
+  font-family: 'Press Start 2P', cursive;
+}
+
+.font-silkscreen {
+  font-family: 'Silkscreen', sans-serif;
+}
+
+
+.glass {
+  @apply bg-white/40 backdrop-blur-md border border-white/20;
+}
+
+.btn-soft {
+  @apply px-6 py-3 rounded-full font-bold transition-all duration-300 transform hover:scale-105 active:scale-95;
+}
+
+.btn-primary {
+  @apply btn-soft bg-soft-pink text-white shadow-lg hover:bg-opacity-90;
+}
+
+.btn-secondary {
+  @apply btn-soft bg-white text-soft-pink border-2 border-soft-pink hover:bg-soft-pink hover:text-white;
+}
