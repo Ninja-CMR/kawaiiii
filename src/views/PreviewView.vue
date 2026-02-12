@@ -9,11 +9,11 @@
       <h2 class="font-pixel text-xl text-white drop-shadow-md mb-8">KAWAII RESULT!</h2>
       
       <!-- Capture Area -->
-      <div ref="captureArea" class="mb-12 p-8 bg-white/20 rounded-3xl inline-block border-4 border-white/50 relative overflow-hidden">
-        <div class="pointer-events-none scale-110 origin-bottom">
+      <div ref="captureArea" class="mb-12 p-8 bg-white/20 rounded-3xl inline-block border-4 border-white/50 relative overflow-visible">
+        <div class="pointer-events-none w-[300px] h-[300px] flex items-center justify-center mx-auto">
           <BouquetVisualizer />
         </div>
-        <div v-if="store.message" class="mt-8 bg-white/90 p-4 rounded-xl border-4 border-dashed border-[#FFB7C5] relative z-50">
+        <div v-if="store.message" class="mt-8 bg-white/90 p-4 rounded-xl border-4 border-dashed border-[#FFB7C5] relative z-50 max-w-[300px] mx-auto">
            <p class="font-silkscreen text-sm text-[#5D4037] uppercase tracking-tighter">"{{ store.message }}"</p>
         </div>
       </div>
