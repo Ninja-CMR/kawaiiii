@@ -22,18 +22,26 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <button 
             @click="saveAsImage" 
-            class="font-pixel text-[8px] bg-[#FFB7C5] text-white px-4 py-4 rounded-xl shadow-lg hover:scale-105 active:scale-95 transition-all border-b-4 border-[#F4ACB7]"
+            class="font-pixel text-[8px] bg-[#FFB7C5] text-white px-4 py-4 rounded-xl shadow-lg hover:scale-105 active:scale-95 transition-all border-b-4 border-[#F4ACB7] flex flex-col items-center gap-1"
             :disabled="isSaving"
           >
-            {{ isSaving ? 'SAVING...' : 'SAVE PNG ✨' }}
+            <span>{{ isSaving ? 'SAVING...' : '1. SAVE PNG ✨' }}</span>
+            <span class="text-[6px] opacity-80">(DOWNLOAD FIRST)</span>
           </button>
           
           <button 
             @click="shareToWhatsApp" 
-            class="font-pixel text-[8px] bg-[#25D366] text-white px-4 py-4 rounded-xl shadow-lg hover:scale-105 active:scale-95 transition-all border-b-4 border-[#128C7E]"
+            class="font-pixel text-[8px] bg-[#25D366] text-white px-4 py-4 rounded-xl shadow-lg hover:scale-105 active:scale-95 transition-all border-b-4 border-[#128C7E] flex flex-col items-center gap-1"
           >
-            WHATSAPP 📱
+            <span>2. WHATSAPP 📱</span>
+            <span class="text-[6px] opacity-80">(JOIN PNG MANUALLY)</span>
           </button>
+        </div>
+
+        <div class="bg-white/60 p-3 rounded-xl border-2 border-dashed border-[#FFB7C5] mb-2">
+          <p class="font-silkscreen text-[7px] text-[#5D4037] leading-relaxed">
+            ✨ Senpai! Télécharge d'abord ton image (Bouton 1), puis partage le message (Bouton 2) en joignant ton fichier ! 💖
+          </p>
         </div>
 
         <router-link to="/builder" class="font-pixel text-[8px] bg-white text-[#FFB7C5] border-4 border-[#FFB7C5] px-4 py-4 rounded-xl hover:bg-[#FFB7C5] hover:text-white transition-all text-center">
@@ -41,7 +49,7 @@
         </router-link>
       </div>
 
-      <p class="mt-8 font-silkscreen text-[10px] text-[#5D4037] opacity-60 uppercase">Partage ton amour, pixel par pixel ~</p>
+      <p class="mt-6 font-silkscreen text-[10px] text-[#5D4037] opacity-60 uppercase">Partage ton amour, pixel par pixel ~</p>
     </div>
   </div>
 </template>
@@ -81,7 +89,7 @@ const saveAsImage = async () => {
 }
 
 const shareToWhatsApp = () => {
-  const text = `Regarde le bouquet kawaii que j'ai créé pour toi ! ✨🌸\n\n"${store.message}"\n\nCréé avec 💖 sur Kawaii Bouquet Pixels !`
+  const text = `🌸 *Mon Bouquet Kawaii* 🌸\n\n"${store.message}"\n\n✨ _Regarde ce que j'ai créé pour toi ! J'ai attaché l'image juste au-dessus !_ 💖\n\nFait avec amour sur Kawaii Bouquet Pixels 🎮✨`
   const url = `https://wa.me/?text=${encodeURIComponent(text)}`
   window.open(url, '_blank')
 }

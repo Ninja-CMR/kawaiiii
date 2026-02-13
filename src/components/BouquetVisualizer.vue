@@ -24,10 +24,15 @@
           <div 
             v-for="flower in store.addedFlowers" 
             :key="flower.id"
-            class="absolute w-24 h-24 pointer-events-auto cursor-grab active:cursor-grabbing flex items-center justify-center transform-gpu hover:scale-110 transition-transform"
+            class="absolute w-24 h-24 pointer-events-auto cursor-grab active:cursor-grabbing flex items-center justify-center transform-gpu hover:scale-110"
+            :class="{ 
+              'no-transition': draggingItem?.id === flower.id,
+              'transition-transform duration-300': draggingItem?.id !== flower.id,
+              'z-50': draggingItem?.id === flower.id
+            }"
             :style="flower.style"
-            @mousedown="(e) => startDrag(e, flower, 'flower')"
-            @touchstart="(e) => startDrag(e, flower, 'flower')"
+            @mousedown.stop="(e) => startDrag(e, flower, 'flower')"
+            @touchstart.stop="(e) => startDrag(e, flower, 'flower')"
             @click.stop="handleItemClick(flower.id, 'flower')"
           >
             <PixelFlower :type="flower.type" :color="flower.color" />
@@ -47,10 +52,15 @@
         <div 
           v-for="pet in store.addedPets" 
           :key="pet.id"
-          class="absolute pointer-events-auto cursor-grab active:cursor-grabbing flex items-center justify-center transform-gpu hover:scale-110 transition-transform"
+          class="absolute pointer-events-auto cursor-grab active:cursor-grabbing flex items-center justify-center transform-gpu hover:scale-110"
+          :class="{ 
+            'no-transition': draggingItem?.id === pet.id,
+            'transition-transform duration-300': draggingItem?.id !== pet.id,
+            'z-50': draggingItem?.id === pet.id
+          }"
           :style="pet.style"
-          @mousedown="(e) => startDrag(e, pet, 'pet')"
-          @touchstart="(e) => startDrag(e, pet, 'pet')"
+          @mousedown.stop="(e) => startDrag(e, pet, 'pet')"
+          @touchstart.stop="(e) => startDrag(e, pet, 'pet')"
           @click.stop="handleItemClick(pet.id, 'pet')"
         >
           <PixelPet :type="pet.type" :color="pet.color" />
@@ -78,7 +88,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref } from 'vue'
 import { useBouquetStore } from '../stores/bouquet'
 import PixelFlower from './PixelFlower.vue'
 import PixelVase from './PixelVase.vue'
@@ -89,7 +99,7 @@ const particles = ref([])
 const containerRef = ref(null)
 
 const draggingItem = ref(null)
-const moveThreshold = 5
+const moveThreshold = 3 // Lowered for more sensitivity
 let hasMovedSignificant = false
 
 const startDrag = (event, item, type) => {
@@ -115,6 +125,8 @@ const handleMouseMove = (event) => {
 
 const handleTouchMove = (event) => {
   if (!draggingItem.value) return
+  // Prevent scrolling while dragging on mobile
+  if (event.cancelable) event.preventDefault() 
   updatePosition(event.touches[0].clientX, event.touches[0].clientY)
 }
 
@@ -211,5 +223,9 @@ const onFlowerAdded = () => {
 }
 .cursor-grabbing {
   cursor: grabbing;
+}
+
+.no-transition {
+  transition: none !important;
 }
 </style>
